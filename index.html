@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaamSetu - Kaam Ka Bharosa, Ghar Tak</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#fff;color:#111;padding-bottom:70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.logo{display:flex;gap:8px;align-items:center}
+.logoImg{width:62px;height:52px;border-radius:12px;background:linear-gradient(90deg,#0B3CC9,#FF6A00);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.logo h1{font-size:30px;line-height:1}.logo h1 b{color:#0B3CC9}.logo h1 i{color:#FF6A00;font-style:normal}
+.logo small{font-size:11px;color:#555}
+.langTop{border:1.5px solid #BFD0FF;padding:8px 10px;border-radius:12px;background:#fff;font-weight:700;color:#0B3CC9}
+.loc{display:flex;justify-content:space-between;padding:6px 14px;align-items:center}
+.loc b{font-size:19px}.loc span{color:#555;font-size:13px}
+.search{margin:12px;border:1.5px solid #E5E9FF;border-radius:14px;padding:12px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;border:none;outline:none;font-size:15px}
+.langs{display:flex;gap:10px;overflow:auto;padding:8px 12px;background:#EFF4FF;margin:0 12px;border-radius:14px}
+.langs button{min-width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#fff;font-weight:900;font-size:18px;color:#0B3CC9;cursor:pointer}
+.langs button.on{border-color:#0B3CC9;background:#DCE6FF}
+.langs span{font-size:11px;text-align:center;display:block;color:#333;font-weight:500}
+.sec{display:flex;justify-content:space-between;padding:14px 14px 8px}.sec a{color:#0B3CC9;text-decoration:none;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{border:1px solid #eee;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 10px #00000008;cursor:pointer}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card div{padding:10px}.card b{font-size:15px}.card p{font-size:12px;color:#666;margin-top:2px}
+.banner{margin:14px 12px;border-radius:16px;overflow:hidden;position:relative;background:#0B3CC9;color:#fff}
+.banner img{width:100%;height:170px;object-fit:cover;display:block;opacity:.95}
+.bannerTxt{position:absolute;left:14px;top:18px}.bannerTxt h2{font-size:22px}.bannerTxt p{font-size:13px;margin:4px 0}.bannerTxt button{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;color:#0B3CC9}
+.pop{display:flex;gap:10px;overflow:auto;padding:0 12px}.pop .card{min-width:210px}
+.pop .card img{height:130px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.two button{padding:14px;border-radius:14px;border:1px solid #BFD0FF;background:#fff;text-align:left;font-weight:800}
+.two button:last-child{background:#FFF0E0;border-color:#FFD0A8}
+.form{margin:12px;border:1px solid #eee;padding:16px;border-radius:16px;display:none}
+.form input,.form select{width:100%;padding:13px;margin:7px 0;border:1.5px solid #ddd;border-radius:12px}
+.big{width:100%;padding:14px;border:none;border-radius:14px;background:#FF6A00;color:#fff;font-weight:900}
+.big.blue{background:#0B3CC9}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.bottom button{border:none;background:none;font-weight:700;color:#666}.bottom .on{color:#0B3CC9}
+</style></head><body>
 
+<div class="top"><div class="logo"><div class="logoImg">K⇄S</div><div><h1><b>Kaam</b><i>Setu</i></h1><small data-t="tag">Kaam Ka Bharosa, Ghar Tak</small></div></div>
+<button class="langTop" onclick="document.getElementById('langs').scrollIntoView({behavior:'smooth'})">🌐 <span data-t="langName">English</span> ▼</button></div>
+
+<div class="loc"><div>📍 <span data-t="deliver">Deliver to</span><br><b data-t="locName">Aapki Location</b><br><span data-t="locSub">Location Chunein ▼</span></div><div style="font-size:30px">👤</div></div>
+
+<div class="search">🔍 <input id="searchBox" placeholder="Search for plumber, electrician, painter..." oninput="doSearch(this.value)"></div>
+
+<div class="langs" id="langs"></div>
+
+<div class="sec"><h3 data-t="our">Our Services</h3><a href="#" data-t="view">View All ></a></div>
+<div class="grid" id="grid"></div>
+
+<div class="banner"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80"><div class="bannerTxt"><h2 data-t="verified">Verified Professionals</h2><p data-t="verifiedSub">Background Checked • Trained & Insured</p><button data-t="bookNow">Book Now ></button></div></div>
+
+<div class="sec"><h3 data-t="popular">Popular Near You</h3><a href="#" data-t="see">See All ></a></div>
+<div class="pop" id="pop"></div>
+
+<div class="two"><button onclick="showForm('customer')"><span data-t="cust">Customer Profile Banayein</span><br><small>Kaam Karwayein →</small></button><button onclick="showForm('worker')"><span data-t="work">Worker Profile Banayein</span><br><small>Kaam Payein →</small></button></div>
+
+<div id="customerForm" class="form"><h3>Customer Profile</h3><input placeholder="Apna Naam *"><input placeholder="Mobile Number - 10 Ank *" maxlength="10"><div style="display:flex;gap:8px"><input placeholder="OTP - Demo 1234"><button style="padding:0 14px;border:none;border-radius:12px;background:#0B3CC9;color:#fff;font-weight:800" onclick="alert('Demo OTP 1234 - Firebase lagane ke baad asli OTP aayega')">OTP Bhejein</button></div><input placeholder="Gmail ID"><input placeholder="Ghar Ka Address"><button class="big blue">Profile Banayein</button><p style="font-size:12px;margin-top:6px">Firebase connect karne ke baad OTP asli me phone pe aayega.</p></div>
+
+<div id="workerForm" class="form"><h3>Worker Profile - Kaam Paane Ke Liye</h3><input placeholder="Apna Naam *"><input placeholder="Mobile Number *" maxlength="10"><input placeholder="OTP - Demo 1234"><input placeholder="Gmail ID"><select><option>Kaam Chunein</option><option>Plumber</option><option>Bike Mechanic</option><option>Painter</option><option>Mason / Mistry</option><option>Driver</option><option>House Cleaning</option><option>Electrician</option><option>Carpenter</option></select><input placeholder="Experience - Jaise 5 Saal"><input placeholder="1 Kaam Ka Price - Jaise 150 Rs"><input placeholder="Kahan Tak Kaam Karoge? - Jaise 10 KM"><p>Apni Photo: <input type="file"></p><p>Aadhar / ID Proof: <input type="file"></p><p>Kaam Ki Photo: <input type="file" multiple></p><button class="big">Profile Submit Karein - Verify Ke Baad Kaam Milega</button></div>
+
+<div class="bottom"><button class="on">🏠<br><span data-t="home">Home</span></button><button>🔍<br><span data-t="search">Search</span></button><button>📅<br><span data-t="book">Bookings</span></button><button onclick="showForm('customer')">👤<br><span data-t="prof">Profile</span></button></div>
+
+<script>
+const LANGS=[{id:'hi',s:'हिं',n:'Hindi'},{id:'en',s:'En',n:'English'},{id:'gu',s:'ગુ',n:'Gujarati'},{id:'mr',s:'म',n:'Marathi'},{id:'bn',s:'বাং',n:'Bengali'},{id:'ta',s:'த',n:'Tamil'},{id:'te',s:'తె',n:'Telugu'},{id:'pa',s:'ਪੰ',n:'Punjabi'},{id:'ur',s:'اردو',n:'Urdu'},{id:'kn',s:'ಕ',n:'Kannada'},{id:'ml',s:'മ',n:'Malayalam'},{id:'or',s:'ଓ',n:'Odia'},{id:'as',s:'অ',n:'Assamese'},{id:'mai',s:'मै',n:'Maithili'}];
+const T={
+hi:{tag:'काम का भरोसा, घर तक',langName:'हिन्दी',deliver:'पहुंचेगा',locName:'आपकी लोकेशन',locSub:'लोकेशन चुनें ▼',our:'हमारी सेवाएं',view:'सब देखें >',verified:'सत्यापित पेशेवर',verifiedSub:'बैकग्राउंड चेक • प्रशिक्षित और बीमित',bookNow:'अभी बुक करें >',popular:'आपके पास लोकप्रिय',see:'सब देखें >',cust:'कस्टमर प्रोफाइल बनाएं',work:'वर्कर प्रोफाइल बनाएं',home:'होम',search:'खोजें',book:'बुकिंग',prof:'प्रोफाइल'},
+en:{tag:'Kaam Ka Bharosa, Ghar Tak',langName:'English',deliver:'Deliver to',locName:'Your Location',locSub:'Select Location ▼',our:'Our Services',view:'View All >',verified:'Verified Professionals',verifiedSub:'Background Checked • Trained & Insured',bookNow:'Book Now >',popular:'Popular Near You',see:'See All >',cust:'Create Customer Profile',work:'Create Worker Profile',home:'Home',search:'Search',book:'Bookings',prof:'Profile'},
+gu:{tag:'કામનો ભરોસો, ઘર સુધી',langName:'ગુજરાતી',deliver:'પહોંચશે',locName:'તમારું લોકેશન',locSub:'લોકેશન પસંદ કરો ▼',our:'અમારી સેવાઓ',view:'બધું જુઓ >',verified:'ચકાસાયેલ પ્રોફેશનલ',verifiedSub:'બેકગ્રાઉન્ડ ચેક • તાલીમ અને વીમો',bookNow:'હમણાં બુક કરો >',popular:'તમારી નજીક લોકપ્રિય',see:'બધું જુઓ >',cust:'કસ્ટમર પ્રોફાઇલ બનાવો',work:'વર્કર પ્રોફાઇલ બનાવો',home:'હોમ',search:'શોધો',book:'બુકિંગ',prof:'પ્રોફાઇલ'}
+};
+const CATS=[
+{name:{hi:'प्लंबर',en:'Plumber',gu:'પ્લંબર'},sub:{hi:'नल, लीकेज और बहुत कुछ',en:'Tap, Leakage & More',gu:'નળ, લીકેજ અને વધુ'},img:'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80',price:'₹149'},
+{name:{hi:'बाइक मैकेनिक',en:'Bike Mechanic',gu:'બાઇક મિકેનિક'},sub:{hi:'रिपेयर और सर्विस',en:'Repair & Service',gu:'રિપેર અને સર્વિસ'},img:'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80',price:'₹199'},
+{name:{hi:'पेंटर',en:'Painter',gu:'પેઇન્ટર'},sub:{hi:'घर की पेंटिंग',en:'Home Painting',gu:'ઘર પેઇન્ટિંગ'},img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80',price:'₹499'},
+{name:{hi:'मिस्त्री',en:'Mason',gu:'મિસ્ત્રી'},sub:{hi:'कंस्ट्रक्शन और टाइल्स',en:'Construction & Tiles',gu:'કન્સ્ટ્રક્શન અને ટાઇલ્સ'},img:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80',price:'₹599'},
+{name:{hi:'ड्राइवर',en:'Driver',gu:'ડ્રાઇવર'},sub:{hi:'कार और टेम्पो',en:'Car & Tempo',gu:'કાર અને ટેમ્પો'},img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&q=80',price:'₹399'},
+{name:{hi:'सफाई',en:'House Cleaning',gu:'સફાઈ'},sub:{hi:'डीप क्लीनिंग',en:'Deep Cleaning',gu:'ડીપ ક્લીનિંગ'},img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80',price:'₹299'},
+{name:{hi:'इलेक्ट्रीशियन',en:'Electrician',gu:'ઇલેક્ટ્રિશિયન'},sub:{hi:'वायरिंग और रिपेयर',en:'Wiring & Repair',gu:'વાયરિંગ અને રિપેર'},img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80',price:'₹149'},
+{name:{hi:'कारपेंटर',en:'Carpenter',gu:'કારપેન્ટર'},sub:{hi:'फर्नीचर का काम',en:'Furniture Work',gu:'ફર્નિચર કામ'},img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80',price:'₹399'}
+];
+let lang='en';
+function renderLangs(){document.getElementById('langs').innerHTML=LANGS.map(l=>`<div onclick="setLang('${l.id}')" style="text-align:center;cursor:pointer"><button class="${l.id==lang?'on':''}">${l.s}</button><span>${l.n}</span></div>`).join('')}
+function renderCats(f=''){let list=CATS.filter(c=>(c.name[lang]||c.name.en).includes(f)||c.name.en.toLowerCase().includes(f.toLowerCase()));document.getElementById('grid').innerHTML=list.map(c=>`<div class="card" onclick="showForm('customer')"><img src="${c.img}"><div><b>${c.name[lang]||c.name.en}</b><p>${c.sub[lang]||c.sub.en} • ${c.price} se</p></div></div>`).join('')}
+function renderPop(){document.getElementById('pop').innerHTML=CATS.slice(5,8).map(c=>`<div class="card"><img src="${c.img}"><div><b>${c.name[lang]||c.name.en}</b><p>4.8 ★ • ${c.price} onwards</p></div></div>`).join('')}
+function setLang(id){lang=id;let t=T[id]||T.en;document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t');if(t[k])e.innerText=t[k]});document.getElementById('searchBox').placeholder=id=='hi'?'प्लंबर, इलेक्ट्रीशियन, पेंटर खोजें...':id=='gu'?'પ્લંબર, ઇલેક્ટ્રિશિયન, પેઇન્ટર શોધો...':'Search for plumber, electrician, painter...';renderLangs();renderCats();renderPop()}
+function doSearch(v){renderCats(v)}
+function showForm(t){document.getElementById('customerForm').style.display=t=='customer'?'block':'none';document.getElementById('workerForm').style.display=t=='worker'?'block':'none';document.getElementById('customerForm').scrollIntoView({behavior:'smooth'})}
+renderLangs();renderCats();renderPop();
+</script></body></html>
